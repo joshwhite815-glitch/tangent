@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tangent — Main Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0e;
+  --amber: #e8b86d;
+  --amber-soft: #c9a06a;
+  --text: #f5f5f5;
+  --text-dim: #b8b8b8;
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.18);
+  --blur: 24px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+.backlight {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(232,184,109,0.25) 0%, transparent 55%),
+              radial-gradient(ellipse at 70% 70%, rgba(180,120,80,0.15) 0%, transparent 50%);
+  animation: shift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes shift {
+  0% { transform: scale(1) translate(0,0); opacity: 0.8; }
+  100% { transform: scale(1.15) translate(-3%, 2%); opacity: 1; }
+}
+header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 1.25rem 1.5rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.mark {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  position: relative;
+}
+.mark .node {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  top: 50%;
+  left: 38%;
+  transform: translate(-50%, -50%);
+}
+.mark .line {
+  position: absolute;
+  height: 1.5px;
+  width: 10px;
+  background: #fff;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%);
+}
+.wordmark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.deck {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 380px;
+  height: 520px;
+  margin: 1.5rem auto 2rem;
+  perspective: 1000px;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.12);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+  user-select: none;
+}
+.card:active { cursor: grabbing; }
+.card.behind {
+  transform: scale(0.94) translateY(12px);
+  opacity: 0.7;
+  filter: blur(0.5px);
+}
+.card.far {
+  transform: scale(0.88) translateY(22px);
+  opacity: 0.4;
+}
+.art {
+  flex: 1;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a221c 0%, #1a1614 100%);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+}
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+.meta {
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  letter-spacing: 0.01em;
+}
+.year { margin-left: 0.5rem; }
+.actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.btn:active { transform: scale(0.94); }
+.btn.primary {
+  background: rgba(232,184,109,0.18);
+  border-color: rgba(232,184,109,0.45);
+  color: var(--amber);
+}
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.6s;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-node {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  position: relative;
+  animation: spin 1.4s linear infinite;
+}
+.loader-node .node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  top: 50%;
+  left: 32%;
+  transform: translate(-50%, -50%);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="backlight"></div>
+<div id="loader">
+  <div class="loader-node"><div class="node"></div></div>
+  <div class="wordmark" id="loader-word" style="opacity:0; transform:translateY(8px); transition:all 0.6s;">tangent</div>
+</div>
+<header>
+  <div class="mark"><div class="node"></div><div class="line"></div></div>
+  <div class="wordmark">tangent</div>
+</header>
+<div class="deck" id="deck"></div>
+<div class="actions">
+  <button class="btn" id="skip" aria-label="Skip">✕</button>
+  <button class="btn primary" id="save" aria-label="Save">♥</button>
+</div>
+<script>
+const tracks = [
+  { title: "Night Drive", artist: "The Midnight", year: "2021", art: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" },
+  { title: "Soft Horizon", artist: "Khruangbin", year: "2020", art: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80" },
+  { title: "Glass Garden", artist: "Men I Trust", year: "2019", art: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" },
+  { title: "Amber Light", artist: "Tycho", year: "2018", art: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80" },
+  { title: "Still Water", artist: "Nils Frahm", year: "2022", art: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80" }
+];
+const deck = document.getElementById('deck');
+let index = 0;
+function render() {
+  deck.innerHTML = '';
+  const visible = tracks.slice(index, index + 3);
+  visible.forEach((t, i) => {
+    const el = document.createElement('div');
+    el.className = 'card' + (i === 1 ? ' behind' : i === 2 ? ' far' : '');
+    el.style.zIndex = 10 - i;
+    el.innerHTML = `
+      <div class="art"><img src="${t.art}" alt=""></div>
+      <div class="title">${t.title}</div>
+      <div class="meta">${t.artist} <span class="year">${t.year}</span></div>
+    `;
+    if (i === 0) {
+      let startX = 0, currentX = 0;
+      el.addEventListener('pointerdown', e => { startX = e.clientX; el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', e => {
+        if (!startX) return;
+        currentX = e.clientX - startX;
+        el.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.04}deg)`;
+      });
+      el.addEventListener('pointerup', () => {
+        if (Math.abs(currentX) > 100) {
+          el.style.transform = `translateX(${currentX > 0 ? 400 : -400}px) rotate(${currentX * 0.1}deg)`;
+          setTimeout(() => next(), 200);
+        } else {
+          el.style.transform = '';
+        }
+        startX = 0; currentX = 0;
+      });
+    }
+    deck.appendChild(el);
+  });
+}
+function next() {
+  index = (index + 1) % tracks.length;
+  render();
+}
+document.getElementById('skip').onclick = next;
+document.getElementById('save').onclick = next;
+setTimeout(() => {
+  const w = document.getElementById('loader-word');
+  w.style.opacity = '1';
+  w.style.transform = 'translateY(0)';
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 700);
+}, 1400);
+render();
+</script>
+</body>
+</html>
