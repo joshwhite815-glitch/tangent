@@ -17,14 +17,16 @@ Locked decisions as of 2026-12-10.
 - Direction: liquid glass (references: Dribbble liquid glass shots).
 
 ## Glow & Lighting
-- Primary source is backlight: slow-moving, soft prismatic gradient cycling brand colors.
-- Refracts through moderately opaque glass (Edison bulb / multi-color Christmas light analogy).
+- Background is light only. No photography and no nature footage.
+- Field is near-black. The moving light stays inside the locked accent: soft warm amber and gold, with warm-white highlights.
+- Primary source is backlight: slow-moving, soft refraction through moderately opaque glass (Edison bulb analogy).
 - Edge dimension is razor-thin light and shading only.
+- Do not introduce pink, teal, neon, or a second accent.
 
 ## Color & Accent
-- Background: near-black (not pure black).
-- Accent: soft warm amber/gold.
-- Accent appears primarily inside the backlight gradient.
+- Background: near-black (not pure black). Working value: #0c0b09.
+- Accent: soft warm amber/gold. Working values: #e8b86a and #f0c27a.
+- Accent appears primarily inside the backlight.
 - Same hue (slightly brighter, still soft) used only on primary actions, active/loading node, and rare focus states.
 - Everything else monochrome or glass.
 - Avoid: Spotify green, Apple system blue, Tinder/pink dating reds, high-saturation neon.
@@ -34,7 +36,7 @@ Locked decisions as of 2026-12-10.
 
 ## Cards
 - Contents: song title (Horizon), artist + year (Barlow Condensed), album art or live photo.
-- Look: glassy, glossy, stack-swipe.
+- Look: glassy, glossy, more transparent than solid, stack-swipe.
 - Internal padding moderately tight; outer margins generous enough that backlight glow remains visible.
 
 ## Iconography
@@ -42,7 +44,7 @@ Locked decisions as of 2026-12-10.
 - Feel of light playing inside a glass box.
 
 ## Loading
-- Node at center rotates clockwise smoothly.
+- Node at center rotates clockwise smoothly. The node uses the amber accent.
 - On complete, "tangent" wordmark arrives and locks into the top of the screen (BRIEF-inspired).
 
 ## Core Screens / Views

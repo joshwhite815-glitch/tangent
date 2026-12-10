@@ -8,44 +8,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0c0c0e;
-  --amber: #e8b86d;
-  --amber-soft: #c9a06a;
-  --text: #f5f5f5;
-  --text-dim: #b8b8b8;
-  --glass: rgba(255,255,255,0.08);
-  --glass-border: rgba(255,255,255,0.18);
-  --blur: 24px;
+  --bg: #0c0b09;
+  --amber: #e8b86a;
+  --gold: #f0c27a;
+  --text: #f6f3ef;
+  --text-dim: #c9c0b4;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.25);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: hidden;
 }
-.backlight {
+#light {
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 40%, rgba(232,184,109,0.25) 0%, transparent 55%),
-              radial-gradient(ellipse at 70% 70%, rgba(180,120,80,0.15) 0%, transparent 50%);
-  animation: shift 18s ease-in-out infinite alternate;
-  pointer-events: none;
   z-index: 0;
-}
-@keyframes shift {
-  0% { transform: scale(1) translate(0,0); opacity: 0.8; }
-  100% { transform: scale(1.15) translate(-3%, 2%); opacity: 1; }
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 header {
   position: relative;
   z-index: 10;
   width: 100%;
-  padding: 1.25rem 1.5rem 0.5rem;
+  padding: 1.4rem 1.5rem 0.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,7 +73,6 @@ header {
   transform: translateY(-50%);
 }
 .wordmark {
-  font-family: 'Barlow Condensed', sans-serif;
   font-weight: 500;
   font-size: 1.35rem;
   letter-spacing: 0.02em;
@@ -87,66 +81,58 @@ header {
 .deck {
   position: relative;
   z-index: 5;
-  width: 100%;
-  max-width: 380px;
-  height: 520px;
-  margin: 1.5rem auto 2rem;
-  perspective: 1000px;
+  width: min(380px, calc(100% - 2.5rem));
+  height: min(540px, 62dvh);
+  margin: 1.25rem auto 1.25rem;
 }
 .card {
   position: absolute;
   inset: 0;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--glass);
-  backdrop-filter: blur(var(--blur));
-  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.12);
-  padding: 1.25rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: grab;
   user-select: none;
+  touch-action: none;
 }
-.card:active { cursor: grabbing; }
-.card.behind {
-  transform: scale(0.94) translateY(12px);
-  opacity: 0.7;
-  filter: blur(0.5px);
-}
-.card.far {
-  transform: scale(0.88) translateY(22px);
-  opacity: 0.4;
-}
+.card.behind { transform: scale(0.95) translateY(14px); opacity: 0.7; }
+.card.far { transform: scale(0.9) translateY(26px); opacity: 0.4; }
 .art {
   flex: 1;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #2a221c 0%, #1a1614 100%);
-  margin-bottom: 1rem;
+  min-height: 0;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.3);
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  position: relative;
+}
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  overflow: hidden;
+  cursor: pointer;
 }
-.art img { width: 100%; height: 100%; object-fit: cover; }
-.title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 600;
-  font-size: 1.65rem;
-  line-height: 1.1;
-  margin-bottom: 0.25rem;
-}
-.meta {
-  font-weight: 400;
-  font-size: 1.05rem;
-  color: var(--text-dim);
-  letter-spacing: 0.01em;
-}
-.year { margin-left: 0.5rem; }
+.preview-btn:disabled { opacity: 0.4; cursor: default; }
+.title { font-weight: 600; font-size: 1.7rem; line-height: 1; }
+.meta { font-weight: 400; font-size: 1.1rem; color: var(--text-dim); margin-top: 0.25rem; }
+.year { margin-left: 0.45rem; }
 .actions {
   position: relative;
   z-index: 10;
@@ -159,20 +145,18 @@ header {
   height: 64px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
-  background: var(--glass);
+  background: rgba(255,255,255,0.08);
   backdrop-filter: blur(12px);
   color: var(--text);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.15s, background 0.15s;
 }
-.btn:active { transform: scale(0.94); }
 .btn.primary {
-  background: rgba(232,184,109,0.18);
-  border-color: rgba(232,184,109,0.45);
+  background: rgba(232,184,106,0.2);
+  border-color: rgba(232,184,106,0.5);
   color: var(--amber);
 }
 #loader {
@@ -185,7 +169,7 @@ header {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  transition: opacity 0.6s;
+  transition: opacity 0.7s;
 }
 #loader.hidden { opacity: 0; pointer-events: none; }
 .loader-node {
@@ -200,20 +184,23 @@ header {
   position: absolute;
   width: 8px;
   height: 8px;
-  background: #fff;
+  background: var(--gold);
   border-radius: 50%;
   top: 50%;
   left: 32%;
   transform: translate(-50%, -50%);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .loader-node { animation: none; }
+}
 </style>
 </head>
 <body>
-<div class="backlight"></div>
+<canvas id="light"></canvas>
 <div id="loader">
   <div class="loader-node"><div class="node"></div></div>
-  <div class="wordmark" id="loader-word" style="opacity:0; transform:translateY(8px); transition:all 0.6s;">tangent</div>
+  <div class="wordmark" id="loader-word" style="opacity:0; transform:translateY(8px); transition:all 0.7s;">tangent</div>
 </div>
 <header>
   <div class="mark"><div class="node"></div><div class="line"></div></div>
@@ -224,63 +211,163 @@ header {
   <button class="btn" id="skip" aria-label="Skip">✕</button>
   <button class="btn primary" id="save" aria-label="Save">♥</button>
 </div>
+<audio id="preview-audio" preload="none"></audio>
 <script>
+const canvas = document.getElementById("light");
+const ctx = canvas.getContext("2d");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(innerWidth * dpr);
+  canvas.height = Math.floor(innerHeight * dpr);
+}
+addEventListener("resize", resize);
+resize();
+function paint(time) {
+  const w = canvas.width, h = canvas.height;
+  const t = reduce ? 1.4 : time / 1000;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#0c0b09";
+  ctx.fillRect(0, 0, w, h);
+  const pools = [
+    { x: 0.32, y: 0.38, r: 0.62, p: 0 },
+    { x: 0.68, y: 0.58, r: 0.5, p: 2.2 },
+    { x: 0.5, y: 0.22, r: 0.34, p: 4.1 }
+  ];
+  for (const pool of pools) {
+    const x = w * (pool.x + Math.sin(t * 0.13 + pool.p) * 0.05);
+    const y = h * (pool.y + Math.cos(t * 0.1 + pool.p) * 0.04);
+    const r = Math.min(w, h) * pool.r;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(255, 236, 204, 0.42)");
+    g.addColorStop(0.28, "rgba(240, 194, 122, 0.26)");
+    g.addColorStop(0.62, "rgba(196, 122, 48, 0.1)");
+    g.addColorStop(1, "rgba(12, 11, 9, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  for (let i = 0; i < 4; i++) {
+    const drift = Math.sin(t * 0.22 + i) * h * 0.08;
+    const y = ((t * 28 + i * (h / 4)) % (h + 240)) - 120 + drift;
+    const band = ctx.createLinearGradient(0, y, w, y + h * 0.12);
+    band.addColorStop(0, "rgba(240, 194, 122, 0)");
+    band.addColorStop(0.45, "rgba(255, 228, 180, " + (0.07 + (i % 2) * 0.04) + ")");
+    band.addColorStop(1, "rgba(180, 110, 40, 0)");
+    ctx.fillStyle = band;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(w * 0.28, y + 50, w * 0.72, y - 36, w, y + 18);
+    ctx.lineTo(w, y + 26);
+    ctx.bezierCurveTo(w * 0.7, y - 8, w * 0.3, y + 70, 0, y + 16);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+  const floor = ctx.createLinearGradient(0, h * 0.72, 0, h);
+  floor.addColorStop(0, "rgba(12, 11, 9, 0)");
+  floor.addColorStop(1, "rgba(232, 184, 106, 0.08)");
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, h * 0.72, w, h * 0.28);
+  if (!reduce) requestAnimationFrame(paint);
+}
+requestAnimationFrame(paint);
+
 const tracks = [
-  { title: "Night Drive", artist: "The Midnight", year: "2021", art: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" },
-  { title: "Soft Horizon", artist: "Khruangbin", year: "2020", art: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80" },
-  { title: "Glass Garden", artist: "Men I Trust", year: "2019", art: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" },
-  { title: "Amber Light", artist: "Tycho", year: "2018", art: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80" },
-  { title: "Still Water", artist: "Nils Frahm", year: "2022", art: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80" }
+  { title: "Night Drive", artist: "The Midnight", year: "2021", art: "https://i.scdn.co/image/ab67616d0000b273c8b444df094279e70d0ed856", preview: "https://p.scdn.co/mp3-preview/3eb16018c2a700240e9dfb8817b6f2d041f15eb1" },
+  { title: "Soft Horizon", artist: "Khruangbin", year: "2020", art: "https://i.scdn.co/image/ab67616d0000b273a7ea08ab3914c5fb7c1c7c86", preview: null },
+  { title: "Glass Garden", artist: "Men I Trust", year: "2019", art: "https://i.scdn.co/image/ab67616d0000b273e8b066f70c206551210d902b", preview: null },
+  { title: "Amber Light", artist: "Tycho", year: "2018", art: "https://i.scdn.co/image/ab67616d0000b273c5649add07ed3720be748b86", preview: null },
+  { title: "Still Water", artist: "Nils Frahm", year: "2022", art: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80", preview: null }
 ];
-const deck = document.getElementById('deck');
+const stock = [
+  "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",
+  "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80",
+  "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80"
+];
+const deck = document.getElementById("deck");
+const audio = document.getElementById("preview-audio");
 let index = 0;
+let playing = false;
+let stopTimer = 0;
+
 function render() {
-  deck.innerHTML = '';
-  const visible = tracks.slice(index, index + 3);
-  visible.forEach((t, i) => {
-    const el = document.createElement('div');
-    el.className = 'card' + (i === 1 ? ' behind' : i === 2 ? ' far' : '');
-    el.style.zIndex = 10 - i;
-    el.innerHTML = `
-      <div class="art"><img src="${t.art}" alt=""></div>
-      <div class="title">${t.title}</div>
-      <div class="meta">${t.artist} <span class="year">${t.year}</span></div>
-    `;
+  deck.innerHTML = "";
+  [0, 1, 2].forEach((i) => {
+    const t = tracks[(index + i) % tracks.length];
+    const el = document.createElement("div");
+    el.className = "card" + (i === 1 ? " behind" : i === 2 ? " far" : "");
+    el.style.zIndex = String(10 - i);
+    el.innerHTML =
+      '<div class="art"><img alt="" src="' + t.art + '" onerror="this.src=\'' + stock[i % stock.length] + '\'">' +
+      '<button class="preview-btn" type="button"' + (t.preview ? "" : " disabled") + ">" + (playing && i === 0 ? "❚❚" : "▶") + "</button></div>" +
+      '<div class="title">' + t.title + "</div>" +
+      '<div class="meta">' + t.artist + '<span class="year">' + t.year + "</span></div>";
     if (i === 0) {
       let startX = 0, currentX = 0;
-      el.addEventListener('pointerdown', e => { startX = e.clientX; el.setPointerCapture(e.pointerId); });
-      el.addEventListener('pointermove', e => {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.target.classList.contains("preview-btn")) return;
+        startX = e.clientX;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener("pointermove", (e) => {
         if (!startX) return;
         currentX = e.clientX - startX;
-        el.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.04}deg)`;
+        el.style.transform = "translateX(" + currentX + "px) rotate(" + (currentX * 0.04) + "deg)";
       });
-      el.addEventListener('pointerup', () => {
-        if (Math.abs(currentX) > 100) {
-          el.style.transform = `translateX(${currentX > 0 ? 400 : -400}px) rotate(${currentX * 0.1}deg)`;
-          setTimeout(() => next(), 200);
+      el.addEventListener("pointerup", () => {
+        if (Math.abs(currentX) > 110) {
+          el.style.transform = "translateX(" + (currentX > 0 ? 420 : -420) + "px) rotate(" + (currentX * 0.08) + "deg)";
+          audio.pause();
+          setTimeout(next, 180);
         } else {
-          el.style.transform = '';
+          el.style.transform = "";
         }
-        startX = 0; currentX = 0;
+        startX = 0;
+        currentX = 0;
       });
+      const btn = el.querySelector(".preview-btn");
+      if (btn && t.preview) {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          if (playing) {
+            audio.pause();
+            playing = false;
+            clearTimeout(stopTimer);
+            btn.textContent = "▶";
+            return;
+          }
+          audio.src = t.preview;
+          audio.play().catch(() => {});
+          playing = true;
+          btn.textContent = "❚❚";
+          clearTimeout(stopTimer);
+          stopTimer = setTimeout(() => {
+            audio.pause();
+            playing = false;
+            btn.textContent = "▶";
+          }, 30000);
+        };
+      }
     }
     deck.appendChild(el);
   });
 }
 function next() {
   index = (index + 1) % tracks.length;
+  audio.pause();
+  playing = false;
   render();
 }
-document.getElementById('skip').onclick = next;
-document.getElementById('save').onclick = next;
+document.getElementById("skip").onclick = next;
+document.getElementById("save").onclick = next;
 setTimeout(() => {
-  const w = document.getElementById('loader-word');
-  w.style.opacity = '1';
-  w.style.transform = 'translateY(0)';
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 700);
-}, 1400);
+  const w = document.getElementById("loader-word");
+  w.style.opacity = "1";
+  w.style.transform = "translateY(0)";
+  setTimeout(() => document.getElementById("loader").classList.add("hidden"), 700);
+}, 1100);
 render();
 </script>
 </body>
